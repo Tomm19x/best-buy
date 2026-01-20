@@ -6,3 +6,6 @@ class Product:
         self.price = price
         self.quantity = quantity
         self.active = True
+
+    def get_quantity(self):
+        return self.quantity
