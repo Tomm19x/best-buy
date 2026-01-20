@@ -49,3 +49,8 @@ class NonStockedProduct(Product):
         Quantity is fixed at 0 and cannot be changed.
         """
         pass
+
+    def buy(self, quantity):
+        if quantity <= 0:
+            raise ValueError("Quantity must be positive")
+        return quantity * self.price
