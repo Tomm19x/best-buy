@@ -20,3 +20,6 @@ class Store:
 
     def get_total_quantity(self) -> int:
         return sum(product.get_quantity() for product in self.products)
+
+    def get_all_products(self) -> List[Product]:
+        return [product for product in self.products if product.is_active()]
