@@ -9,3 +9,10 @@ class Product:
 
     def get_quantity(self):
         return self.quantity
+
+    def set_quantity(self, quantity):
+        if quantity < 0:
+            raise ValueError("Quantity cannot be negative")
+        self.quantity = quantity
+        if self.quantity == 0:
+            self.deactivate()
