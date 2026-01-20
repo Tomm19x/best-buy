@@ -27,6 +27,12 @@ def start(store):
         else:
             print("Invalid choice. Please enter a number from 1 to 4.")
 
+def list_products(store):
+    """Displays all active products in the store."""
+    print("\nAvailable Products:")
+    for product in store.get_all_products():
+        print(product.show())
+
 def main():
     """Main entry point of the application."""
     product_list = [
