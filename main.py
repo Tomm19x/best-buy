@@ -1,3 +1,32 @@
+def start(store):
+    """
+    Starts the interactive store menu for the user.
+    """
+    while True:
+        print("\n--- Store Menu ---")
+        print("1. List all products in store")
+        print("2. Show total amount in store")
+        print("3. Make an order")
+        print("4. Quit")
+
+        choice = input("Enter your choice (1-4): ").strip()
+
+        if choice == "1":
+            list_products(store)
+
+        elif choice == "2":
+            show_total_quantity(store)
+
+        elif choice == "3":
+            make_order(store)
+
+        elif choice == "4":
+            print("Goodbye!")
+            break
+
+        else:
+            print("Invalid choice. Please enter a number from 1 to 4.")
+
 def main():
     """Main entry point of the application."""
     product_list = [
