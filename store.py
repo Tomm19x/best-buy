@@ -10,3 +10,6 @@ class Store:
             raise TypeError("products must contain only Product instances")
 
         self.products = products
+
+    def add_product(self, product: Product):
+        self.products.append(product)
