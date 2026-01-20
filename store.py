@@ -13,3 +13,7 @@ class Store:
 
     def add_product(self, product: Product):
         self.products.append(product)
+
+    def remove_product(self, product: Product):
+        if product in self.products:
+            self.products.remove(product)
