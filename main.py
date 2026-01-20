@@ -33,6 +33,10 @@ def list_products(store):
     for product in store.get_all_products():
         print(product.show())
 
+def show_total_quantity(store):
+    """Displays the total quantity of all products in the store."""
+    print(f"\nTotal quantity in store: {store.get_total_quantity()}")
+
 def main():
     """Main entry point of the application."""
     product_list = [
