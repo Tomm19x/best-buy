@@ -43,3 +43,9 @@ class Product:
 class NonStockedProduct(Product):
     def __init__(self, name, price):
         super().__init__(name, price, quantity=0)
+
+    def set_quantity(self, quantity):
+        """
+        Quantity is fixed at 0 and cannot be changed.
+        """
+        pass
