@@ -54,3 +54,6 @@ class NonStockedProduct(Product):
         if quantity <= 0:
             raise ValueError("Quantity must be positive")
         return quantity * self.price
+
+    def show(self):
+        return f"{self.name} (Digital product), Price: {self.price}"
