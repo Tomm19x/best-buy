@@ -17,3 +17,6 @@ class Store:
     def remove_product(self, product: Product):
         if product in self.products:
             self.products.remove(product)
+
+    def get_total_quantity(self) -> int:
+        return sum(product.get_quantity() for product in self.products)
