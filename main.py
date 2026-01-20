@@ -37,6 +37,33 @@ def show_total_quantity(store):
     """Displays the total quantity of all products in the store."""
     print(f"\nTotal quantity in store: {store.get_total_quantity()}")
 
+def make_order(store):
+    """
+    Handles ordering of products from the store.
+    """
+    products = store.get_all_products()
+    shopping_list = []
+
+    for product_number, product in enumerate(products, start=1):
+        print(f"{product_number}. {product.show()}")
+
+    while True:
+        selection = input("Enter product number (or 'done' to finish): ").strip()
+        if selection.lower() == "done":
+            break
+        try:
+            product_index = int(selection) - 1
+            order_quantity = int(input("Enter quantity: ").strip())
+            shopping_list.append((products[product_index], order_quantity))
+        except (ValueError, IndexError):
+            print("Invalid input. Please try again.")
+
+    try:
+        total = store.order(shopping_list)
+        print(f"\nOrder successful! Total cost: ${total}")
+    except Exception as e:
+        print(f"Order failed: {e}")
+
 def main():
     """Main entry point of the application."""
     product_list = [
