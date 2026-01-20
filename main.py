@@ -1,3 +1,6 @@
+from products import Product
+from store import Store
+
 def start(store):
     """
     Starts the interactive store menu for the user.
