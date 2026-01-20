@@ -23,3 +23,9 @@ class Store:
 
     def get_all_products(self) -> List[Product]:
         return [product for product in self.products if product.is_active()]
+
+    def order(self, shopping_list: List[Tuple[Product, int]]) -> float:
+        total_price = 0.0
+        for product, quantity in shopping_list:
+            total_price += product.buy(quantity)
+        return total_price
