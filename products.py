@@ -39,3 +39,7 @@ class Product:
 
         self.set_quantity(self.quantity - quantity)
         return quantity * self.price
+
+class NonStockedProduct(Product):
+    def __init__(self, name, price):
+        super().__init__(name, price, quantity=0)
