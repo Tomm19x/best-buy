@@ -28,3 +28,14 @@ class Product:
 
     def show(self):
         return f"{self.name}, Price: {self.price}, Quantity: {self.quantity}"
+
+    def buy(self, quantity):
+        if not self.active:
+            raise Exception("Product is not active")
+        if quantity <= 0:
+            raise ValueError("Purchase quantity must be positive")
+        if quantity > self.quantity:
+            raise Exception("Not enough quantity in stock")
+
+        self.set_quantity(self.quantity - quantity)
+        return quantity * self.price
